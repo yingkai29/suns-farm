@@ -1,5 +1,5 @@
 // Add new entries here. Images are relative to the site root and use WebP where possible.
-window.farmContent = {
+export const farmContent = {
   profile: 'https://github.com/yingkai29',
   timeline: [
     { date: '2022.09 — 2026.06', title: '西安交通大学', role: '网络与新媒体本科', text: '连续两年智育成绩第一，获国家奖学金，以综合成绩第三推免至本校。' },

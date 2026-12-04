@@ -1,4 +1,4 @@
-const exhibits = {
+export const exhibits = {
   honors: [
     {tab:'学业',icon:'ribbon',title:'学业与奖学金',items:[
       ['硕士期间','新生一等奖学金','西安交通大学'],

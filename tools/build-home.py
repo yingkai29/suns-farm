@@ -81,7 +81,7 @@ def build_home():
     html = TEMPLATE.read_text(encoding="utf-8")
     # Only the landing page's own copy and its interactive states go into its font payload.
     dynamic = "".join(read(p) for p in ("scripts/components/arrival.js", "scripts/pages/top.js",
-                                          "scripts/components/doorways.js"))
+                                          "scripts/app/routes.js", "scripts/app/navigation.js"))
     critical = text_from(html) + "".join(re.findall(r"[^\x00-\x7f]", dynamic)) + " ×"
     # Only the edition line uses the body face on this page. Keep the same font
     # available for status announcements and characters the display face lacks.
@@ -101,7 +101,7 @@ def build_home():
         elif family in ("LXGW WenKai", "Farm Sans"):
             chars = body
         url = data_url(font_bytes(path, chars), "font/woff2")
-        opening.append(f'@font-face{{font-family:"{family}";src:url("{url}") format("woff2");'
+        opening.append(f'@font-face{{font-family:"Opening {family}";src:url("{url}") format("woff2");'
                    f'font-weight:{weight};font-display:block}}')
 
     # Share one embedded paper texture across the greeting and the meadow.
@@ -115,6 +115,12 @@ def build_home():
                      ".farm-wordmark", ".arrival-head>.farm-wordmark"):
         rule = re.search(re.escape(selector) + r"\s*\{[^}]+\}", shared).group()
         opening.append(rule.replace("url(../../assets/fiber.webp)", "var(--farm-fiber)"))
+    opening.append("""
+#arrival, body[data-room=top], .farm-scene[data-room=top], body[data-active-room=top] > .room-bar {
+  --hand:'Opening Farm Notes','Opening FontQu Smile','Microsoft YaHei',sans-serif;
+  --script:'Opening Farm Notes','Opening FontQu Smile',sans-serif;
+  --body:'Opening LXGW WenKai','Opening Farm Sans',system-ui,sans-serif;
+}""")
     corner = data_url(webp("assets/scenes/cover.webp", 80, (0, 0, 256, 285)), "image/webp")
     for path in re.findall(r'<link rel="stylesheet" href="([^"]+)">', html):
         if path.endswith("screening.css"):
@@ -139,12 +145,19 @@ def build_home():
                'href="assets/scenes/cover-mobile-web.webp"><link rel="preload" as="image" fetchpriority="high" '
                'media="(width > 640px)" href="assets/scenes/cover-web.webp">')
     html = html.replace("</title>", "</title>" + preload)
+    css.insert(0, ":where(:root){--farm-fiber:url(assets/fiber.webp)}")
+    css.append(read("styles/shared/space.css").replace("../../assets/", "assets/"))
     sheet = "\n".join(css)
     (ROOT / "home.css").write_text(sheet, encoding="utf-8", newline="\n")
     version = hashlib.sha256(sheet.encode()).hexdigest()[:12]
-    sheet_url = f"home.css?v={version}"
+    sheet_url = "home.css?v=" + version
+    for entry in [*(ROOT / "farm").rglob("index.html"), ROOT / "resume.html"]:
+        old = entry.read_text(encoding="utf-8")
+        updated = re.sub(r'href="home\.css(?:\?v=[a-f0-9]+)?"', f'href="{sheet_url}"', old)
+        if old != updated:
+            entry.write_text(updated, encoding="utf-8")
     html = html.replace("</head>", f'<link rel="preload" as="style" href="{sheet_url}">'
-                        + "<style>\n" + "\n".join(opening) + "\n</style></head>")
+                        + "<style data-opening-type>\n" + "\n".join(opening) + "\n</style></head>")
     for asset in ("assets/sheep.svg", "assets/props/instant-camera.svg"):
         html = html.replace(asset, data_url((ROOT / asset).read_bytes(), "image/svg+xml"))
     html = html.replace("assets/miemie/portrait.webp", data_url(webp("assets/miemie/portrait.webp", 80), "image/webp"))
@@ -163,8 +176,10 @@ def build_home():
     # everything it needs in the document, including its fonts and artwork.
     greeting += f'<link rel="stylesheet" href="{sheet_url}">'
     html = html.replace('<body data-room="top">', '<body data-room="top">' + greeting)
-    controls = read("scripts/components/doorways.js") + "\n" + read("scripts/pages/top.js")
-    html = html.replace("</body>", "<script>\nconst $ = selector => document.querySelector(selector);\n" + controls + "\n</script></body>")
+    html = html.replace("</body>", '<script type="module" src="scripts/app/main.js"></script></body>')
+    fragments = ROOT / "scenes"
+    fragments.mkdir(exist_ok=True)
+    (fragments / "meadow.html").write_text(re.search(r"<main>.*?</main>", html, re.S).group(), encoding="utf-8")
     (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
 

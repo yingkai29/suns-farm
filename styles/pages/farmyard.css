@@ -1,5 +1,5 @@
-body[data-room=farm]{background:#f7ecd9}
-body[data-room=farm] .room-bar{position:absolute}
+ :is(body,.farm-scene)[data-room=farm]{background:#f7ecd9}
+ :is(body,.farm-scene)[data-room=farm] .room-bar{position:absolute}
 .farmyard{min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow:clip;background:#f8eddb}
 .farmyard::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(../../assets/fiber.webp) center/270px;opacity:.045}
 .farm-composition{position:relative;container-type:inline-size;width:min(100%,200svh);aspect-ratio:2/1}

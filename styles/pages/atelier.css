@@ -13,7 +13,7 @@ body:has(.desk-detail[open]){overflow:hidden}
 .studio-title p{margin:6px 0 0;color:#5b5645;font:clamp(18px,1.65vw,26px)/1.55 var(--hand)}
 .archive-stage>.studio-title{text-align:left;margin-left:5%}
 .desk-pair{display:flex;align-items:end;justify-content:space-around;gap:6%;padding:clamp(36px,6vh,80px) 3% 10px;transform:scale(1);transition:transform .54s cubic-bezier(.3,.02,.25,1)}
-.desk-pair.pushing{transform:scale(1.32)}
+.desk-pair.pushing{transform:scale(1.025)}
 .desk-object{color:#48432f;text-align:center;display:grid;justify-items:center;position:relative;min-width:0;width:40%;background:none;border:0;padding:0;isolation:isolate}
 .desk-object::before,.exhibit-art::after{content:'';position:absolute;z-index:-1;background:#9a82524d;filter:blur(8px);border-radius:50%;width:89%;height:7%;bottom:11%;transform:rotate(-2deg)}
 .desk-object mie-mie{width:min(100%,40vh);transition:transform .4s var(--spring);filter:drop-shadow(1px 2px 1px #b59d7622)}
@@ -43,7 +43,7 @@ body:has(.desk-detail[open]){overflow:hidden}
 .archive-entry p,.specimen p{margin:0;line-height:1.8;font-size:15px;text-wrap:pretty}.archive-entry .entry-role{font-size:14px;color:#656451}.archive-entry .entry-lead{margin-top:10px;font-weight:500}
 .exhibit-stage{min-height:100svh;width:min(1350px,92%);margin:auto;display:grid;grid-template-columns:.83fr 1.2fr;align-items:center;gap:7%;padding:110px 2% 45px}
 .exhibit-art{position:relative;isolation:isolate}.exhibit-art::after{width:76%;bottom:1%}.exhibit-art mie-mie{width:min(100%,39vh);margin:20px 0 0 4%}
-body:is([data-room=skills],[data-room=honors]) .window-view{left:6%;width:28%;top:23%;opacity:.25}
+ :is(body,.farm-scene):is([data-room=skills],[data-room=honors]) .window-view{left:6%;width:28%;top:23%;opacity:.25}
 .collection{min-width:0}.object-tabs{display:flex;align-items:end;justify-content:space-around;gap:4px;margin:0 4% -5px;position:relative;z-index:1}
 .object-tabs button{background:none;color:var(--ink);border:0;display:grid;justify-items:center;gap:4px;padding:2px 4px 7px;transform-origin:50% 95%;transition:transform .2s}
 .object-tabs img{width:clamp(32px,4vw,53px);height:auto}.object-tabs span{font:clamp(16px,1.45vw,22px) var(--hand);white-space:nowrap}
@@ -64,7 +64,7 @@ body:is([data-room=skills],[data-room=honors]) .window-view{left:6%;width:28%;to
 
 .room-paint{background:#f4ebd9}
 .room-paint::after{opacity:.066}
-body[data-room=honors] .window-view,body[data-room=skills] .window-view{top:12%;left:auto;right:7%;width:29%;height:16%;transform:none;box-shadow:none;outline:0;border:0;opacity:.68;background:transparent url(../../assets/props/award-line.svg) center/contain no-repeat}
-body[data-room=skills] .window-view{background-image:url(../../assets/props/tool-rail.svg);right:8%;height:17%}
-body:is([data-room=honors],[data-room=skills]) .window-view::before,body:is([data-room=honors],[data-room=skills]) .window-view::after,body:is([data-room=honors],[data-room=skills]) .window-view i{display:none}
-@media(max-width:700px){.archive-stage{justify-content:start;padding-top:clamp(125px,20svh,220px)}.archive-stage>.studio-title{margin:0 0 15px}.desk-pair{margin-top:clamp(52px,13svh,150px)}.window-view{top:32%;height:20%}body:is([data-room=honors],[data-room=skills]) .window-view{top:9%;width:30%;height:8%;opacity:.3}}
+ :is(body,.farm-scene)[data-room=honors] .window-view, :is(body,.farm-scene)[data-room=skills] .window-view{top:12%;left:auto;right:7%;width:29%;height:16%;transform:none;box-shadow:none;outline:0;border:0;opacity:.68;background:transparent url(../../assets/props/award-line.svg) center/contain no-repeat}
+ :is(body,.farm-scene)[data-room=skills] .window-view{background-image:url(../../assets/props/tool-rail.svg);right:8%;height:17%}
+ :is(body,.farm-scene):is([data-room=honors],[data-room=skills]) .window-view::before, :is(body,.farm-scene):is([data-room=honors],[data-room=skills]) .window-view::after, :is(body,.farm-scene):is([data-room=honors],[data-room=skills]) .window-view i{display:none}
+@media(max-width:700px){.archive-stage{justify-content:start;padding-top:clamp(125px,20svh,220px)}.archive-stage>.studio-title{margin:0 0 15px}.desk-pair{margin-top:clamp(52px,13svh,150px)}.window-view{top:32%;height:20%} :is(body,.farm-scene):is([data-room=honors],[data-room=skills]) .window-view{top:9%;width:30%;height:8%;opacity:.3}}

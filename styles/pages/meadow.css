@@ -1,16 +1,16 @@
-body[data-room=top], body[data-room=top] main, body[data-room=top] .hero {
+ :is(body,.farm-scene)[data-room=top],  :is(body,.farm-scene)[data-room=top] main,  :is(body,.farm-scene)[data-room=top] .hero {
   height:100dvh; min-height:0;
 }
-body[data-room=top] .hero {align-items:center}
+ :is(body,.farm-scene)[data-room=top] .hero {align-items:center}
 .hero .hero-copy {padding:0; margin-top:5dvh}
-body[data-room=top] .hero h1 {font-size:clamp(37px,min(8vw,12dvh),144px)}
+ :is(body,.farm-scene)[data-room=top] .hero h1 {font-size:clamp(37px,min(8vw,12dvh),144px)}
 .hero .intro {margin:clamp(16px,5dvh,55px) 0 clamp(12px,2.6dvh,27px) 5px;font-size:clamp(17px,min(2.25vw,3.8dvh),30px)}
 .hero .edition {margin-bottom:clamp(8px,2.5dvh,24px)}
 .hero .scroll-cue {display:none}
 @media (orientation:portrait){
-  body[data-room=top] .hero {align-items:start}
+   :is(body,.farm-scene)[data-room=top] .hero {align-items:start}
   .hero .hero-copy {margin-top:clamp(80px,16dvh,190px)}
-  body[data-room=top] .hero h1 {font-size:clamp(38px,min(13vw,8dvh),88px)}
+   :is(body,.farm-scene)[data-room=top] .hero h1 {font-size:clamp(38px,min(13vw,8dvh),88px)}
 }
 @media (max-height:480px) and (orientation:landscape){
   .hero .hero-copy {margin-top:10dvh}

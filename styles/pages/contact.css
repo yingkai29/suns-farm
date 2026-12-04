@@ -1,5 +1,5 @@
-body[data-room=contact],body[data-room=contact] main,body[data-room=contact] .contact.scene{height:100dvh;min-height:0}
-body[data-room=contact] .contact.scene{display:block;padding:0;position:relative;overflow:clip}
+ :is(body,.farm-scene)[data-room=contact], :is(body,.farm-scene)[data-room=contact] main, :is(body,.farm-scene)[data-room=contact] .contact.scene{height:100dvh;min-height:0}
+ :is(body,.farm-scene)[data-room=contact] .contact.scene{display:block;padding:0;position:relative;overflow:clip}
 .mail-intro{position:absolute;left:7%;top:21%;font-family:var(--hand)}
 .contact .mail-intro h2{font-size:clamp(38px,4.8vw,82px);margin:0}
 .mail-intro p{font-size:clamp(18px,1.8vw,28px)}
@@ -52,8 +52,8 @@ body[data-room=contact] .contact.scene{display:block;padding:0;position:relative
   text-underline-offset: .32em;
   pointer-events: none;
 }
-@media(max-width:760px){.contact.scene .mail-parcel{left:50%;--paper:min(95vw,76dvh);height:min(90dvh,670px)}.mail-intro{top:14%}.mail-gallery{left:69%;top:16%;width:21%}.contact.scene .host-contact{left:12%;bottom:7%}.note-sheet{font-size:clamp(16px,2.85dvh,21px)}body[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
-@media(max-height:500px) and (orientation:landscape){.contact.scene .mail-parcel{--paper:min(94vw,780px);height:94dvh;left:50%}.note-sheet{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;align-content:center;align-items:center;gap:.35em 1.4em;padding:3.5% 7%;font-size:clamp(14px,4.5dvh,19px)}.note-sheet header{grid-column:1/-1}.letter-prose{grid-row:2/4}.note-sheet footer{grid-column:2}.note-sheet .visit-seal{width:65px}.letter-links{font-size:.91em}.note-sheet .letter-cross{top:2%;right:2%}body[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
+@media(max-width:760px){.contact.scene .mail-parcel{left:50%;--paper:min(95vw,76dvh);height:min(90dvh,670px)}.mail-intro{top:14%}.mail-gallery{left:69%;top:16%;width:21%}.contact.scene .host-contact{left:12%;bottom:7%}.note-sheet{font-size:clamp(16px,2.85dvh,21px)} :is(body,.farm-scene)[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
+@media(max-height:500px) and (orientation:landscape){.contact.scene .mail-parcel{--paper:min(94vw,780px);height:94dvh;left:50%}.note-sheet{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;align-content:center;align-items:center;gap:.35em 1.4em;padding:3.5% 7%;font-size:clamp(14px,4.5dvh,19px)}.note-sheet header{grid-column:1/-1}.letter-prose{grid-row:2/4}.note-sheet footer{grid-column:2}.note-sheet .visit-seal{width:65px}.letter-links{font-size:.91em}.note-sheet .letter-cross{top:2%;right:2%} :is(body,.farm-scene)[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.mail-parcel *{transition:none!important;animation:none!important}}.mail-parcel[data-state=open] .note-sheet,.mail-parcel[data-state=open] .paper-track{transition:none}
 
 .mail-parcel:not([data-state=closed]) .note-sheet{visibility:visible}.mail-parcel[data-state=open] .note-sheet{opacity:1;pointer-events:auto}.mail-parcel[data-state=open] #open-letter{visibility:hidden}.mail-parcel:not([data-state=closed]) #open-letter{pointer-events:none}

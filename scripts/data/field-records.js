@@ -1,4 +1,4 @@
-const fieldRecords = {
+export const fieldRecords = {
   internships: [
     { sign: '超星集团', role: '产品经理实习生', date: '2025.12 — 2026.04',
       lead: '负责 3D 元宇宙虚拟展厅编辑器迭代，独立负责的四项大型功能需求均已上线。',

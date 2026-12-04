@@ -55,7 +55,12 @@
     home.hash = '';
     history.replaceState(history.state, '', home);
   }
-  if (!returningHome && navigation?.type !== 'back_forward') openGreeting();
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('suns-farm:greeted') === '1';
+    sessionStorage.setItem('suns-farm:greeted', '1');
+  } catch {}
+  if (!seen && !returningHome && navigation?.type !== 'back_forward') openGreeting();
   window.addEventListener('pagehide', () => {
     clearTimeout(timer);
     if (card.open) card.close();

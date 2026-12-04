@@ -1,17 +1,17 @@
-body[data-room] {min-height:100svh}
-body[data-room] main {min-height:100svh}
-body[data-room] .hero {min-height:100svh}
-body[data-room] .section.scene {min-height:100svh;padding-top:max(104px,13svh);padding-bottom:60px}
-body[data-room] .scene .section-heading {margin-bottom:40px}
-body[data-room] section h1 {font:400 clamp(2.8rem,6.2vw,6.4rem)/1.1 var(--hand)}
-body[data-room] .hero h1 {font-size:clamp(4rem,8vw,9rem)}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) {min-height:100svh}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) main {min-height:100svh}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) .hero {min-height:100svh}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) .section.scene {min-height:100svh;padding-top:max(104px,13svh);padding-bottom:60px}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) .scene .section-heading {margin-bottom:40px}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) section h1 {font:400 clamp(2.8rem,6.2vw,6.4rem)/1.1 var(--hand)}
+ :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) .hero h1 {font-size:clamp(4rem,8vw,9rem)}
 .room-bar .brand img {width:34px}
 .room-host {position:absolute;z-index:1;width:clamp(100px,13vw,180px)}
 .host-about {right:6%;top:18%}
 .host-notes {right:9%;top:9%}
 .host-research {right:11%;top:9%}
 .host-contact {left:34%;bottom:15%}
-body[data-room=farm]{background:#e8dbc3}
+ :is(body,.farm-scene)[data-room=farm]{background:#e8dbc3}
 .room{min-height:100svh;max-width:none;display:grid;align-content:center}
 .room-title{top:max(80px,10svh);left:10%;width:auto;text-align:left}
 .room-title h2 {font-size:clamp(2.5rem,4.4vw,4.7rem)}
@@ -61,7 +61,7 @@ body[data-room=farm]{background:#e8dbc3}
 .program{position:relative;max-width:725px;margin:22px auto 0}.program summary{width:max-content;transform:rotate(-2deg)}
 .program[open] .work-index{margin-top:10px;background:#fbf4e6f5;padding:12px 20px;box-shadow:1px 4px 10px #62513b30}
 @media(max-width:640px){
- body[data-room] .hero h1{font-size:clamp(3.1rem,13.7vw,5.05rem)}
+  :is(body,.farm-scene)[data-room]:not(:where([data-room=trail],[data-room=honors],[data-room=skills],[data-room=resume])) .hero h1{font-size:clamp(3.1rem,13.7vw,5.05rem)}
  .room-title{position:relative;inset:auto;margin:0 6% 10px}.room{padding-top:68px}
  .room-scene{width:710px}.room-scroll{overflow:auto}
  .room-title::after{content:'左右滑动桌面，点物件进屋';font:1rem var(--hand)}

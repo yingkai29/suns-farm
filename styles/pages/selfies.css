@@ -1,4 +1,4 @@
-body[data-room=about] .about.scene{position:relative;display:grid;grid-template-columns:minmax(260px,.95fr) minmax(265px,.85fr);align-items:center;gap:clamp(15px,5vw,80px);min-height:100svh;padding:clamp(95px,12svh,145px) max(6vw,calc((100% - 1220px)/2)) 36px}
+ :is(body,.farm-scene)[data-room=about] .about.scene{position:relative;display:grid;grid-template-columns:minmax(260px,.95fr) minmax(265px,.85fr);align-items:center;gap:clamp(15px,5vw,80px);min-height:100svh;padding:clamp(95px,12svh,145px) max(6vw,calc((100% - 1220px)/2)) 36px}
 .selfie-station{--cam:clamp(185px,min(19vw,33svh),295px);--print:calc(var(--cam)*.74);--card-h:calc(var(--print)*1.2);position:relative;isolation:isolate;width:100%;height:calc(var(--cam)*.788 + var(--card-h) + 65px);display:flex;align-items:flex-start;justify-content:center;justify-self:center;align-self:center;margin-top:-3vh}
 .selfie-machine{position:relative;width:var(--cam);aspect-ratio:490/386;flex:none}
 .selfie-shutter{position:relative;z-index:2;display:block;width:100%;padding:0;border:0;background:none;transform-origin:50% 85%;cursor:pointer}
@@ -23,7 +23,7 @@ body[data-room=about] .about.scene{position:relative;display:grid;grid-template-
 #selfie-view img{width:100%;max-height:65dvh;object-fit:contain;display:block}
 #selfie-view figcaption{text-align:center;padding:12px 0 4px;font:26px var(--hand)}
 .put-photo{position:absolute;z-index:1;top:-12px;right:-10px;width:41px;height:40px;color:#514e38;border:0;background:transparent url(../../assets/props/route-tab.svg) center/100% 100%;font:25px var(--body)}
-@media(max-width:650px){body[data-room=about] .about.scene{display:flex;flex-direction:column;gap:10px;padding:84px 7vw 28px}.about-copy{display:contents}.about-copy h2{order:0;align-self:start}.about-copy h2 br{display:none}.selfie-station{--cam:clamp(152px,25svh,187px);order:1;margin:0;height:calc(var(--cam)*.788 + var(--card-h) + 46px)}.about-copy>:not(h2){order:2;align-self:flex-start}}
+@media(max-width:650px){ :is(body,.farm-scene)[data-room=about] .about.scene{display:flex;flex-direction:column;gap:10px;padding:84px 7vw 28px}.about-copy{display:contents}.about-copy h2{order:0;align-self:start}.about-copy h2 br{display:none}.selfie-station{--cam:clamp(152px,25svh,187px);order:1;margin:0;height:calc(var(--cam)*.788 + var(--card-h) + 46px)}.about-copy>:not(h2){order:2;align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.selfie-shutter.firing,.selfie-shutter.firing i{animation:none}}
 
 .selfie-paper{user-select:none;-webkit-user-select:none}.selfie-paper>*{pointer-events:none}
