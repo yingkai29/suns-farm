@@ -1,10 +1,11 @@
-"""Build the static landing page. Requires fonttools[woff], Pillow and beautifulsoup4."""
+"""Build the static landing page. Requires fonttools[woff] and Pillow."""
 import base64
 import io
+import hashlib
 import re
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from html.parser import HTMLParser
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image
@@ -42,11 +43,32 @@ def font_bytes(path, chars=None):
     return output.getvalue()
 
 
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip = True
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = False
+
+    def handle_data(self, data):
+        if not self.skip and data.strip():
+            self.parts.append(data.strip())
+
+
 def text_from(markup):
-    return BeautifulSoup(markup, "html.parser").get_text(" ", strip=True)
+    parser = PageText()
+    parser.feed(markup)
+    return " ".join(parser.parts)
 
 
-def main():
+def build_site_fonts():
     html = TEMPLATE.read_text(encoding="utf-8")
     scripts = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "scripts").rglob("*.js"))
     pages = [p for p in ROOT.rglob("*.html") if p != ROOT / "index.html"]
@@ -55,25 +77,44 @@ def main():
     (FONTS / "fontqu-smile-site.woff2").write_bytes(font_bytes("fontqu-smile.ttf", all_chars))
     (FONTS / "lxgw-wenkai-site.woff2").write_bytes(font_bytes("lxgw-wenkai-site.ttf"))
 
+def build_home():
+    html = TEMPLATE.read_text(encoding="utf-8")
     # Only the landing page's own copy and its interactive states go into its font payload.
     dynamic = "".join(read(p) for p in ("scripts/components/arrival.js", "scripts/pages/top.js",
                                           "scripts/components/doorways.js"))
     critical = text_from(html) + "".join(re.findall(r"[^\x00-\x7f]", dynamic)) + " ×"
+    # Only the edition line uses the body face on this page. Keep the same font
+    # available for status announcements and characters the display face lacks.
+    edition = text_from(re.search(r'<p class="edition">.*?</p>', html, re.S).group())
+    with TTFont(FONTS / "fontqu-smile-site.woff2") as face:
+        display_chars = face.getBestCmap()
+    body = edition + "".join(c for c in critical if ord(c) not in display_chars)
     css = []
+    opening = []
     for family, path, weight in [
-        ("FontQu Smile", "fontqu-smile.ttf", "400"), ("LXGW WenKai", "lxgw-wenkai-site.ttf", "400"),
+        ("FontQu Smile", "fontqu-smile-site.woff2", "400"), ("LXGW WenKai", "lxgw-wenkai-site.ttf", "400"),
         ("Farm Notes", "latin-notes.woff2", "400"), ("Farm Sans", "dm-sans.woff2", "100 1000"),
     ]:
         chars = critical
         if family == "Farm Notes":
             chars = "".join(c for c in chars if 32 <= ord(c) <= 126)
+        elif family in ("LXGW WenKai", "Farm Sans"):
+            chars = body
         url = data_url(font_bytes(path, chars), "font/woff2")
-        css.append(f'@font-face{{font-family:"{family}";src:url("{url}") format("woff2");'
+        opening.append(f'@font-face{{font-family:"{family}";src:url("{url}") format("woff2");'
                    f'font-weight:{weight};font-display:block}}')
 
     # Share one embedded paper texture across the greeting and the meadow.
     texture = data_url((ROOT / "assets/fiber.webp").read_bytes(), "image/webp")
-    css.append(f':root{{--farm-fiber:url("{texture}")}}')
+    opening.append(f':root{{--farm-fiber:url("{texture}")}}')
+    # Shared rules used before the rest of the homepage stylesheet arrives.
+    # Source these rules from the same file as the meadow to keep the cascade in sync.
+    shared = read("styles/shared/farm.css")
+    for selector in (":root", "*,*::before,*::after", "body", "body::after", "h1,h2,h3,p,figure",
+                     "img", "button", "button[hidden],[hidden]", ".skip,.sr-only",
+                     ".farm-wordmark", ".arrival-head>.farm-wordmark"):
+        rule = re.search(re.escape(selector) + r"\s*\{[^}]+\}", shared).group()
+        opening.append(rule.replace("url(../../assets/fiber.webp)", "var(--farm-fiber)"))
     corner = data_url(webp("assets/scenes/cover.webp", 80, (0, 0, 256, 285)), "image/webp")
     for path in re.findall(r'<link rel="stylesheet" href="([^"]+)">', html):
         if path.endswith("screening.css"):
@@ -86,6 +127,8 @@ def main():
             asset = f"assets/props/{name}.svg"
             style = style.replace(f"url({asset})", f'url("{data_url((ROOT / asset).read_bytes(), "image/svg+xml")}")')
         css.append(style)
+        if path.endswith(("/miemie.css", "/arrival.css")):
+            opening.append(style)
     html = re.sub(r'<link rel="stylesheet"[^>]+>|<script defer[^>]+></script>', "", html)
     for name in ("cover", "cover-mobile"):
         original = f"assets/scenes/{name}.webp"
@@ -96,12 +139,19 @@ def main():
                'href="assets/scenes/cover-mobile-web.webp"><link rel="preload" as="image" fetchpriority="high" '
                'media="(width > 640px)" href="assets/scenes/cover-web.webp">')
     html = html.replace("</title>", "</title>" + preload)
-    html = html.replace("</head>", "<style>\n" + "\n".join(css) + "\n</style></head>")
+    sheet = "\n".join(css)
+    (ROOT / "home.css").write_text(sheet, encoding="utf-8", newline="\n")
+    version = hashlib.sha256(sheet.encode()).hexdigest()[:12]
+    sheet_url = f"home.css?v={version}"
+    html = html.replace("</head>", f'<link rel="preload" as="style" href="{sheet_url}">'
+                        + "<style>\n" + "\n".join(opening) + "\n</style></head>")
     for asset in ("assets/sheep.svg", "assets/props/instant-camera.svg"):
         html = html.replace(asset, data_url((ROOT / asset).read_bytes(), "image/svg+xml"))
     html = html.replace("assets/miemie/portrait.webp", data_url(webp("assets/miemie/portrait.webp", 80), "image/webp"))
     wave = data_url(webp("assets/miemie/wave.webp", 80), "image/webp")
-    html = html.replace('class="hello-sheep"', f'class="hello-sheep" data-image="{wave}"')
+    html = html.replace('<mie-mie class="hello-sheep" pose="wave"></mie-mie>',
+                        '<mie-mie class="hello-sheep" pose="wave">'
+                        f'<img data-pose src="{wave}" alt="" width="512" height="512"></mie-mie>')
 
     # The modal and its controls can paint and respond before the meadow or room directory.
     start = html.index('<dialog id="arrival"')
@@ -109,6 +159,9 @@ def main():
     greeting = html[start:end]
     html = html[:start] + html[end:]
     greeting += "<script>\n" + read("scripts/components/miemie.js") + "\n" + read("scripts/components/arrival.js") + "\n</script>"
+    # A body stylesheet link gates the meadow, while the preceding greeting has
+    # everything it needs in the document, including its fonts and artwork.
+    greeting += f'<link rel="stylesheet" href="{sheet_url}">'
     html = html.replace('<body data-room="top">', '<body data-room="top">' + greeting)
     controls = read("scripts/components/doorways.js") + "\n" + read("scripts/pages/top.js")
     html = html.replace("</body>", "<script>\nconst $ = selector => document.querySelector(selector);\n" + controls + "\n</script></body>")
@@ -116,4 +169,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    build_site_fonts()
+    build_home()

@@ -40,7 +40,7 @@
   function finish(){
     clearTimeout(timer);
     card.close();
-    document.querySelector('.hero .paper-button').focus({preventScroll:true});
+    document.querySelector('.hero .paper-button')?.focus({preventScroll:true});
   }
   camera.addEventListener('click',takePortrait);
   prompt.addEventListener('click',takePortrait);

@@ -1,6 +1,6 @@
 body:has(#arrival[open]){overflow:hidden}
 #arrival{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;padding:0;box-shadow:none;overflow:auto;background:#f7f0e2;color:#484335}
-#arrival::backdrop{background:#f7f0e2}#arrival[open]{animation:hello-paper-in .36s ease-out}
+#arrival::backdrop{background:#f7f0e2}#arrival[open]{animation:none}
 .arrival-paper{position:relative;isolation:isolate;min-height:100%;display:grid;align-items:center;background-color:#f7f0e2}
 .arrival-paper:before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(../../assets/fiber.webp) center/230px;opacity:.042;mix-blend-mode:multiply}
 .arrival-head{position:absolute;top:clamp(16px,4vh,46px);left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;z-index:2}
@@ -39,7 +39,7 @@ body:has(#arrival[open]){overflow:hidden}
 @keyframes shutter-click{38%{transform:translate(-50%,3px) rotate(-4deg) scale(.97)}}
 @keyframes mark-word{to{stroke-dashoffset:0}}
 @keyframes hello-ink{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-@keyframes hello-paper-in{from{opacity:.35}to{opacity:1}}
+.hello-sheep > img{width:100%;height:100%;object-fit:contain}
 @media(max-width:670px){.hello-layout{grid-template-columns:1fr;gap:20px;padding:85px 0 35px;align-content:center}.hello-stage{width:min(100%,330px);height:clamp(208px,37svh,330px);margin:auto;--camera-size:117px}.hello-sheep{width:85%;left:7%}.hello-copy{text-align:center;min-height:180px}.hello-copy h2{margin-bottom:3px;font-size:42px}.hello-copy p{font-size:23px}.hand-prompt,.enter-meadow{margin-top:12px}.hand-prompt svg{width:33px;transform:rotate(90deg)}.meet-print{width:55%}.hello-copy{padding:0}.arrival-head{left:5%;right:5%}.arrival-head>span{font-size:28px}}
 @media(max-height:515px) and (min-width:671px){.hello-layout{padding:65px 0 20px}.hello-stage{height:260px;--camera-size:105px}.hello-copy h2{font-size:39px}.hello-copy p{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#arrival[open],#arrival[data-step=print] .hello-camera,#arrival[data-step=print] .meeting-after:not([hidden]){animation:none}.hello-sheep{transition:none}.pencil-mark path{animation:none;stroke-dashoffset:0}#arrival[data-step=print] .meet-print{animation:none;transform:translate(-50%,0) rotate(-4deg);opacity:1}}

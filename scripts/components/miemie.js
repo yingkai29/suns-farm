@@ -1,13 +1,14 @@
 class MieMie extends HTMLElement {
   connectedCallback() {
-    if (this.childElementCount) return;
+    const initialImage = this.querySelector(':scope > img[data-pose]');
+    if (!initialImage && this.childElementCount) return;
     const pose = this.getAttribute('pose') || 'wave';
     const pictures = pose === 'walk' ? ['step-a', 'step-b'] : [pose];
     const pivot = document.createElement('span');
     pivot.className = 'mie-pivot';
     for (const picture of pictures) {
-      const image = document.createElement('img');
-      image.src = this.dataset.image || 'assets/miemie/' + picture + '.webp';
+      const image = initialImage || document.createElement('img');
+      if (!initialImage) image.src = this.dataset.image || 'assets/miemie/' + picture + '.webp';
       image.alt = '';
       image.width = image.height = 512;
       pivot.append(image);
