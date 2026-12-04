@@ -1,0 +1,65 @@
+name: Verify published first visit
+on:
+  push:
+    branches: [verify/first-visit]
+permissions: {}
+jobs:
+  cold-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the public site in fresh desktop and mobile browser contexts
+        shell: bash
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          node <<'NODE'
+          const { chromium } = require('playwright-core');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+            try {
+              for (const width of [1366, 390]) {
+                const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 768 } });
+                const page = await context.newPage(), requests = [], errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                page.on('request', r => { if (r.url().startsWith('https:')) requests.push(new URL(r.url()).pathname); });
+                const cdp = await context.newCDPSession(page);
+                await cdp.send('Network.enable');
+                await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+                await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 100, downloadThroughput: 200000, uploadThroughput: 100000 });
+                await page.goto('https://yingkai29.github.io/suns-farm/?verify=3ad243a', { waitUntil: 'networkidle' });
+                const greeting = page.locator('#arrival[open]');
+                await greeting.waitFor();
+                const sizes = await page.evaluate(async () => {
+                  await document.fonts.ready;
+                  const sheep = document.querySelector('.hello-sheep img');
+                  const camera = document.querySelector('.hello-camera img');
+                  await Promise.all([sheep.decode(), camera.decode()]);
+                  return [sheep.naturalWidth, camera.naturalWidth, performance.getEntriesByType('navigation')[0].encodedBodySize];
+                });
+                assert(sizes[0] && sizes[1]);
+                await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+                const { root } = await cdp.send('DOM.getDocument');
+                const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#meet-title' });
+                const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+                assert(fonts.some(f => f.isCustomFont && f.glyphCount > 0));
+                assert(!requests.some(u => /\.(?:woff2|ttf)$/.test(u)));
+                assert(!requests.some(u => /\/miemie\//.test(u)));
+                const covers = requests.filter(u => /cover(?:-mobile)?-web\.webp$/.test(u));
+                assert.equal(covers.length, 1);
+                assert.equal(covers[0].endsWith('mobile-web.webp'),width===390);
+                console.log(JSON.stringify({ width, sizes, fonts, requests }));
+                await page.locator('.hello-camera').click();
+                await page.locator('.enter-meadow').click();
+                await page.locator('.cover-art img').evaluate(img => img.decode());
+                await page.locator('[data-directory]').click();
+                await page.locator('.tag-directory img').first().evaluate(img => img.decode());
+                await page.locator('.tag-close').click();
+                await page.locator('.hero .paper-button').click();
+                await page.locator('.farm-object').first().waitFor();
+                assert.deepEqual(errors, []);
+                await context.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          NODE
