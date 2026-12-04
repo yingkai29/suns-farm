@@ -179,7 +179,9 @@ def build_home():
     html = html.replace("</body>", '<script type="module" src="scripts/app/main.js"></script></body>')
     fragments = ROOT / "scenes"
     fragments.mkdir(exist_ok=True)
-    (fragments / "meadow.html").write_text(re.search(r"<main>.*?</main>", html, re.S).group(), encoding="utf-8")
+    meadow = re.search(r"<title>.*?</title>", html, re.S).group() + "\n"
+    meadow += re.search(r"<main>.*?</main>", html, re.S).group()
+    (fragments / "meadow.html").write_text(meadow, encoding="utf-8")
     (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
 

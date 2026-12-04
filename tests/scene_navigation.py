@@ -36,8 +36,22 @@ def exercise(browser, width, height, reduced):
         assert active.evaluate("node => node.clientWidth >= node.scrollWidth - 1"), room
 
     def visit(room):
-        nav.get_by_role("button", name="目录").click()
-        page.get_by_role("dialog", name="农场目录").get_by_role("link", name=LABEL[room], exact=True).click()
+        if room == "top":
+            nav.locator(".brand").click()
+        elif room == "farm":
+            if active.get_attribute("data-room") == "top":
+                active.get_by_role("link", name="进入农场").click()
+            else:
+                nav.get_by_role("link", name="回农场").click()
+        elif room in {"about", "contact"}:
+            if active.get_attribute("data-room") != "farm":
+                visit("farm")
+            active.get_by_role("link", name=LABEL[room]).click()
+        else:
+            nav.get_by_role("button", name="目录").click()
+            directory = page.get_by_role("dialog", name="农场目录")
+            expect(directory.get_by_role("link")).to_have_count(4)
+            directory.get_by_role("link", name=LABEL[room], exact=True).click()
         check(room)
 
     page.get_by_role("button", name="拍张见面照").click()
@@ -78,6 +92,7 @@ def exercise(browser, width, height, reduced):
     active.locator('.selfie-paper').click()
     expect(active.locator('#selfie-view')).to_be_visible()
     active.locator('.put-photo').click()
+    expect(active.locator('#selfie-view')).to_be_hidden()
     active.locator('.peel').click()
     visit("contact")
     active.locator("#open-letter").click()
@@ -106,8 +121,9 @@ def exercise(browser, width, height, reduced):
     assert len(documents) == 1, documents
     page.reload()
     expect(page.locator('.farm-scene[data-phase=active]')).to_have_attribute("data-room","contact")
-    page.get_by_role("button",name="目录").click()
-    page.get_by_role("dialog",name="农场目录").get_by_role("link",name=LABEL["about"]).click()
+    nav.get_by_role("link", name="回农场").click()
+    expect(active).to_have_attribute("data-room", "farm")
+    active.get_by_role("link", name=LABEL["about"]).click()
     expect(page.locator(".selfie-paper")).to_be_enabled()
     page.goto(urljoin(BASE,"farm/trail/#internships"))
     expect(page.locator(".desk-detail")).to_be_visible()

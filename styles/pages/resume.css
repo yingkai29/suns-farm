@@ -65,3 +65,13 @@
     margin-top: 0;
   }
 }
+
+
+@media screen {
+  body:is([data-room=resume],[data-active-room=resume]) > .room-bar {
+    display: none;
+  }
+  .farm-scene[data-room=resume] .resume {
+    padding-top: 36px;
+  }
+}

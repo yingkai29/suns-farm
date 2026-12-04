@@ -22,19 +22,11 @@ export function mountNavigation(header) {
     link.querySelector('b').textContent = routes[id].label;
     rack.append(link);
   }
-  const extra = document.createElement('nav');
-  extra.className = 'farm-paths';
-  for (const id of ['top','farm','about','contact']) {
-    const link = document.createElement('a');
-    link.href = routes[id].path;
-    link.textContent = routes[id].label;
-    extra.append(link);
-  }
   const close = document.createElement('button');
   close.className = 'tag-close';
   close.textContent = '收起吊牌 ×';
   close.onclick = () => directory.close();
-  directory.append(rack, extra, close);
+  directory.append(rack, close);
   directory.id = 'farm-directory';
   document.body.append(directory);
   toggle.setAttribute('aria-controls', directory.id);

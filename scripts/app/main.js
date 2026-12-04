@@ -19,16 +19,14 @@ notice.className = 'scene-notice';
 notice.setAttribute('role','status');
 notice.hidden = true;
 document.body.append(notice);
-let current, serial = 0, motion, retryURL, slowTimer;
+let current, serial = 0, motion;
 
-function showNotice(message, retry) {
-  notice.replaceChildren(message);
-  if (retry) {
-    const control = document.createElement('button');
-    control.textContent = '再试一次';
-    control.onclick = () => go(retryURL, 'retry');
-    notice.append(control);
-  }
+function showLoadError(url) {
+  const control = document.createElement('button');
+  control.type = 'button';
+  control.textContent = '再试一次';
+  control.onclick = () => go(url, 'retry');
+  notice.replaceChildren('这个空间暂时没有载入。', control);
   notice.hidden = false;
 }
 
@@ -123,7 +121,6 @@ async function go(url, mode='push') {
   const id = identify(url);
   if (!id) return;
   const ticket = ++serial;
-  clearTimeout(slowTimer);
   notice.hidden = true;
   settle();
   if (id === current.id) {
@@ -132,14 +129,12 @@ async function go(url, mode='push') {
     return;
   }
   closeMenu();
-  slowTimer = setTimeout(() => showNotice('正在走向' + routes[id].label + '…'), 420);
   try {
     const target = await load(id);
     if (serial !== ticket) return;
     target.root.scrollTop = target.state.data.scroll || 0;
     await prepareScene(target.root);
     if (serial !== ticket) return;
-    clearTimeout(slowTimer); notice.hidden = true;
     const from = current;
     putAway(from);
     const next = new URL(url);
@@ -163,8 +158,7 @@ async function go(url, mode='push') {
     }
   } catch (error) {
     if (ticket !== serial) return;
-    clearTimeout(slowTimer); retryURL = url;
-    showNotice('这个空间暂时没有载入。', true);
+    showLoadError(url);
     console.error('Farm scene:',id,error);
   }
 }
