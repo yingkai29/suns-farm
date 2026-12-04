@@ -7,7 +7,7 @@ class MieMie extends HTMLElement {
     pivot.className = 'mie-pivot';
     for (const picture of pictures) {
       const image = document.createElement('img');
-      image.src = 'assets/miemie/' + picture + '.webp';
+      image.src = this.dataset.image || 'assets/miemie/' + picture + '.webp';
       image.alt = '';
       image.width = image.height = 512;
       pivot.append(image);

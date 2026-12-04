@@ -12,7 +12,7 @@ doorNames.forEach(([route, label, pose],i)=>{
   link.href = 'farm/'+route+'/index.html';
   link.className = 'hanging-tag';
   link.style.setProperty('--i',i);
-  link.innerHTML = '<i class="twine" aria-hidden="true"></i><span class="tag-paper"><img alt="" src="assets/miemie/'+pose+'.webp"><b>'+label+'</b></span>';
+  link.innerHTML = '<i class="twine" aria-hidden="true"></i><span class="tag-paper"><img loading="lazy" alt="" src="assets/miemie/'+pose+'.webp"><b>'+label+'</b></span>';
   rack.append(link);
 });
 const leave = document.createElement('button');
