@@ -151,9 +151,13 @@ def build_home():
     (ROOT / "home.css").write_text(sheet, encoding="utf-8", newline="\n")
     version = hashlib.sha256(sheet.encode()).hexdigest()[:12]
     sheet_url = "home.css?v=" + version
+    module = "scripts/app/main.js?v=" + hashlib.sha256(
+        (ROOT / "scripts/app/main.js").read_bytes()
+    ).hexdigest()[:12]
     for entry in [*(ROOT / "farm").rglob("index.html"), ROOT / "resume.html"]:
         old = entry.read_text(encoding="utf-8")
         updated = re.sub(r'href="home\.css(?:\?v=[a-f0-9]+)?"', f'href="{sheet_url}"', old)
+        updated = re.sub(r'src="scripts/app/main\.js(?:\?v=[a-f0-9]+)?"', f'src="{module}"', updated)
         if old != updated:
             entry.write_text(updated, encoding="utf-8")
     html = html.replace("</head>", f'<link rel="preload" as="style" href="{sheet_url}">'
@@ -176,7 +180,7 @@ def build_home():
     # everything it needs in the document, including its fonts and artwork.
     greeting += f'<link rel="stylesheet" href="{sheet_url}">'
     html = html.replace('<body data-room="top">', '<body data-room="top">' + greeting)
-    html = html.replace("</body>", '<script type="module" src="scripts/app/main.js"></script></body>')
+    html = html.replace("</body>", f'<script type="module" src="{module}"></script></body>')
     fragments = ROOT / "scenes"
     fragments.mkdir(exist_ok=True)
     meadow = re.search(r"<title>.*?</title>", html, re.S).group() + "\n"

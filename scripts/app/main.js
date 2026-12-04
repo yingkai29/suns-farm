@@ -1,6 +1,6 @@
 import { base, identify, routes } from './routes.js';
 import { roomState } from './context.js';
-import { mountNavigation } from './navigation.js';
+import { mountNavigation } from './navigation.js?v=2c151a6950f7';
 import { prepareScene, sceneStyles, sceneTemplate, warm } from './resources.js';
 import { transition } from './transition.js';
 
