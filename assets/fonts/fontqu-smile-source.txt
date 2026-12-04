@@ -1,0 +1,5 @@
+字制区喜脉喜欢体 · FontQu Smile 常规
+设计：喜脉·肖维野纳
+© 探火（深圳）品牌策划有限公司
+本地原字体来源：@fontpkg/font-qu-smile 1.0.0
+https://www.npmjs.com/package/@fontpkg/font-qu-smile

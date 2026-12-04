@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 660" preserveAspectRatio="none">
+<defs><filter id="edge" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+<g filter="url(#edge)"><path fill="#b8a988" d="M8 19 552 12 557 640 543 642 540 651 18 655Z"/><path fill="#e1d6bd" d="m5 14 545-8 8 635-537 12Z"/><path fill="#fcf6e7" d="M11 7Q166 12 271 6t268 1l3 194 7 427-14 8-193 3-91-2-229 7-6-245Z"/></g>
+<path d="m26 27 4 595" stroke="#c4a680" opacity=".32" fill="none" stroke-width="1.2"/><path d="M43 621q203-3 482-4" stroke="#b8a988" fill="none" opacity=".5" stroke-dasharray="3 4"/></svg>

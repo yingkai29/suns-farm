@@ -1,0 +1,66 @@
+body[data-room=contact],body[data-room=contact] main,body[data-room=contact] .contact.scene{height:100dvh;min-height:0}
+body[data-room=contact] .contact.scene{display:block;padding:0;position:relative;overflow:clip}
+.mail-intro{position:absolute;left:7%;top:21%;font-family:var(--hand)}
+.contact .mail-intro h2{font-size:clamp(38px,4.8vw,82px);margin:0}
+.mail-intro p{font-size:clamp(18px,1.8vw,28px)}
+.mail-gallery{position:absolute;left:8%;top:45%;width:min(18vw,235px);opacity:.86}
+.contact.scene .host-contact{left:26%;right:auto;top:auto;bottom:8%;width:clamp(75px,10vw,155px)}
+.contact.scene .mail-parcel{--paper:min(90vw,67dvh,540px);--packet:min(82vw,46dvh,380px);position:absolute;left:53%;top:50%;translate:-50% -50%;width:var(--paper);height:min(88dvh,720px);z-index:3;isolation:isolate}
+.mail-parcel :is(.parcel-back,.parcel-pocket,#open-letter){width:var(--packet);position:absolute;left:50%;bottom:50%;translate:-50% 50%;margin:0;transition:none}
+.parcel-pocket,.parcel-back{pointer-events:none;opacity:0}
+.parcel-back{z-index:0}.parcel-pocket{z-index:2;clip-path:polygon(0 36%,7% 47%,36% 63%,48% 70%,53% 70%,84% 51%,100% 36%,100% 100%,0 100%)}
+.mail-parcel #open-letter{z-index:3;background:none;border:0;padding:0;cursor:pointer}
+#open-letter img{width:100%;display:block;filter:drop-shadow(1px 4px 4px #655a3f30)}
+#open-letter span{position:absolute;top:100%;left:0;right:0;font:24px/1.6 var(--hand)}
+.seal-glint{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f6e6bf;stroke-width:2;pointer-events:none}
+.seal-glint path{stroke-dasharray:1;stroke-dashoffset:1}
+[data-state=opening] .seal-glint path{animation:unseal .35s ease-out}
+@keyframes unseal{80%{stroke-dashoffset:0}}
+.paper-track{position:absolute;inset:0;clip-path:inset(0);pointer-events:none;z-index:1;transition:none}
+.note-sheet{height:100%;width:100%;position:relative;isolation:isolate;padding:7% 9% 6%;display:flex;flex-direction:column;justify-content:space-evenly;gap:.28em;color:#443f31;font:clamp(16px,min(2.8dvh,2vw),24px)/1.4 var(--hand);transform:none;opacity:0;visibility:hidden}
+.stationery{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:saturate(.67) brightness(1.035);pointer-events:none}
+
+
+
+
+
+
+
+
+.contact .note-sheet h2{font:1.35em/1.22 var(--hand);margin:0;padding-right:1em}
+.note-sheet button,.note-sheet a{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.note-sheet .letter-cross{position:absolute;right:3.5%;top:5.2%;width:44px;height:44px;padding:11px;background:#f7f1e380;border-radius:0}
+.letter-cross svg{display:block;fill:none;stroke:#606648;stroke-width:1.7;stroke-linecap:round}
+.letter-prose p{margin:0 0 .35em}.letter-prose p:last-child{margin:0}
+.letter-links{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:1.3em;row-gap:.23em;border-top:1px solid #858e7042;padding-top:.55em;font: .86em/1.4 var(--hand)}
+.letter-links :is(a,button){text-align:left;justify-self:start;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9da487;text-underline-offset:.2em}
+.email-address{grid-column:1/-1;font: .76em/1.35 var(--body);color:#66634f}
+.note-sheet footer{padding:0;margin:0;border:0;display:flex;align-items:center;justify-content:space-between;gap:1em;font:inherit}
+.note-sheet .visit-seal{width:clamp(68px,10dvh,98px);padding:0;transform:rotate(-7deg);color:#687749}.visit-seal svg{display:block;width:100%}.visit-seal text{font:10px var(--body);fill:currentColor}.visit-seal #visit-date{font:8px var(--body)}.visit-seal[aria-pressed=true]{color:#485d36}
+.mail-status:not(:empty) {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88%;
+  color: #495637;
+  font: clamp(14px, 2.4dvh, 18px)/1.45 var(--hand);
+  text-align: center;
+  text-decoration: underline dashed #788362;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+  pointer-events: none;
+}
+@media(max-width:760px){.contact.scene .mail-parcel{left:50%;--paper:min(95vw,76dvh);height:min(90dvh,670px)}.mail-intro{top:14%}.mail-gallery{left:69%;top:16%;width:21%}.contact.scene .host-contact{left:12%;bottom:7%}.note-sheet{font-size:clamp(16px,2.85dvh,21px)}body[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
+@media(max-height:500px) and (orientation:landscape){.contact.scene .mail-parcel{--paper:min(94vw,780px);height:94dvh;left:50%}.note-sheet{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;align-content:center;align-items:center;gap:.35em 1.4em;padding:3.5% 7%;font-size:clamp(14px,4.5dvh,19px)}.note-sheet header{grid-column:1/-1}.letter-prose{grid-row:2/4}.note-sheet footer{grid-column:2}.note-sheet .visit-seal{width:65px}.letter-links{font-size:.91em}.note-sheet .letter-cross{top:2%;right:2%}body[data-room=contact]:has(.mail-parcel:not([data-state=closed])) .room-bar{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.mail-parcel *{transition:none!important;animation:none!important}}.mail-parcel[data-state=open] .note-sheet,.mail-parcel[data-state=open] .paper-track{transition:none}
+
+.mail-parcel:not([data-state=closed]) .note-sheet{visibility:visible}.mail-parcel[data-state=open] .note-sheet{opacity:1;pointer-events:auto}.mail-parcel[data-state=open] #open-letter{visibility:hidden}.mail-parcel:not([data-state=closed]) #open-letter{pointer-events:none}
+
+.mail-gallery{left:6.5%;top:41%;width:min(24vw,35dvh,340px);height:auto;opacity:1;transform:rotate(-1.8deg);transform-origin:50% 1%;filter:drop-shadow(1px 4px 3px #6b583324)}
+@media(max-width:760px){.mail-gallery{width:min(22vw,14dvh);left:auto;right:5%;top:15%}}
+@media(max-height:500px) and (orientation:landscape){.mail-gallery{width:16vw;top:44%}}
+.note-sheet .visit-seal{width:clamp(72px,12dvh,106px);color:#75825c;transform:rotate(-6deg)}
+.visit-seal[aria-pressed=true]{color:#50623f}
+.visit-seal .hoof{fill:currentColor}

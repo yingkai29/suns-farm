@@ -1,0 +1,52 @@
+mie-mie { position:relative;display:inline-block;width:150px;aspect-ratio:1;vertical-align:bottom;transform-origin:50% 93%;pointer-events:none }
+.mie-pivot { position:absolute;inset:0;display:block;transform-origin:52% 93%;animation:mie-breathe 4.4s ease-in-out infinite }
+.mie-pivot img { position:absolute;width:100%;height:100%;inset:0;object-fit:contain }
+mie-mie[pose=walk] img:nth-child(2) {opacity:0}
+mie-mie[pose=walk][moving] img:first-child {animation:step-one .38s steps(1) infinite}
+mie-mie[pose=walk][moving] img:nth-child(2) {animation:step-two .38s steps(1) infinite}
+mie-mie[pose=walk][moving] .mie-pivot {animation:stride .19s ease-in-out infinite alternate}
+mie-mie[pose=read] .mie-pivot {animation:read-nod 6.4s ease-in-out infinite}
+mie-mie[pose=observe] .mie-pivot {animation:inspect 5.3s ease-in-out infinite}
+mie-mie[pose=project] .mie-pivot {animation:crank 1.7s ease-in-out infinite}
+.machine-wheel {position:absolute;left:14.6%;top:22%;width:19%;height:19%;animation:spin 2.3s linear infinite}
+@keyframes mie-breathe {50%{transform:rotate(.9deg) scaleY(1.018)}}
+@keyframes step-one {50%{opacity:0}}
+@keyframes step-two {50%{opacity:1}}
+@keyframes stride {to{transform:translateY(-3.5%) rotate(2deg)}}
+@keyframes read-nod {47%,77%{transform:rotate(-2deg) scaleY(.99)}}
+@keyframes inspect {45%,67%{transform:translateX(-3%) rotate(-4deg)}}
+@keyframes crank {50%{transform:rotate(-1deg) scaleY(.992)}}
+@keyframes spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){mie-mie *,mie-mie *::before{animation:none!important}}
+
+:is(mie-mie[pose=study],mie-mie[pose=console],mie-mie[pose=ribbon],mie-mie[pose=toolbox]) .mie-pivot {animation:none}
+.pose-marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tea-steam{stroke:#fff6de;stroke-width:.53;transform-origin:60% 53%;animation:tea-rise 4.1s ease-out infinite}
+.page-lift{opacity:0;transform-origin:43% 43%;animation:paper-tip 8s ease-in-out infinite}
+.crt-lines{stroke:#d7ddb1;stroke-width:.56;stroke-dasharray:9;animation:console-type 3.8s steps(6) infinite}
+.key-tap{stroke:#d8cdb7;stroke-width:.6;animation:key-tap 2.8s steps(1) infinite}
+.ribbon-tick{stroke:#b39555;stroke-width:.48;animation:badge-glint 5.6s ease infinite}
+.pencil-trace{stroke:#94876b;stroke-width:.42;stroke-dasharray:18;animation:sketch-line 4.2s ease infinite}
+@keyframes tea-rise{0%{opacity:0;transform:translateY(1px)}24%{opacity:.8}95%,100%{opacity:0;transform:translate(1px,-3px)}}
+@keyframes paper-tip{0%,59%,78%,100%{opacity:0;transform:scaleY(.1)}65%,69%{opacity:.92;transform:scaleY(1.2) rotate(-4deg)}}
+@keyframes console-type{0%,90%,100%{stroke-dashoffset:10;opacity:.2}65%,84%{stroke-dashoffset:0;opacity:1}}
+@keyframes key-tap{0%,17%,39%,100%{opacity:.1}10%,32%{opacity:.9}}
+@keyframes badge-glint{0%,65%,94%,100%{opacity:0}78%{opacity:.88}}
+@keyframes sketch-line{0%,10%{stroke-dashoffset:18;opacity:.2}72%,92%{stroke-dashoffset:0;opacity:.85}100%{opacity:0}}
+/* Each joint carries the original painted pixels. The cut on the base matches the moving layer. */
+mie-mie[pose=study]{--start:20% 0%;--joint:20% 0%,82% 0%,83% 28%,78% 35%,69% 38%,60% 36%,51% 37%,42% 34%,26% 34%,20% 25%;--hinge:52% 35%;--motion:study-nod 7.6s ease-in-out infinite}
+mie-mie[pose=console]{--start:34% 46%;--joint:34% 46%,49% 44%,57% 46%,58% 51%,55% 53%,48% 52%,43% 56%,35% 57%,33% 53%;--hinge:35% 48%;--motion:tap-hoof 3.3s ease-in-out infinite}
+mie-mie[pose=ribbon]{--start:45% 24%;--joint:45% 24%,58% 20%,65% 23%,66% 37%,61% 43%,52% 45%,43% 38%;--hinge:46% 37%;--motion:hang-medal 5.6s ease-in-out infinite}
+mie-mie[pose=toolbox]{--start:23% 44%;--joint:23% 44%,28% 44%,33% 51%,38% 57%,40% 63%,36% 65%,30% 61%,26% 57%,22% 54%;--hinge:26% 57%;--motion:draw-pencil 4.2s ease-in-out infinite}
+mie-mie:has(.pose-joint) .mie-pivot>img:first-child{clip-path:polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,var(--joint),var(--start),0% 0%)}
+.pose-joint{clip-path:polygon(var(--joint));transform-origin:var(--hinge);animation:var(--motion)}
+@keyframes study-nod{0%,37%,86%,100%{transform:none}54%,67%{transform:rotate(1.4deg) translateY(.35%)}}
+@keyframes tap-hoof{0%,17%,36%,100%{transform:none}9%,28%{transform:rotate(2.5deg) translateY(.34%)}}
+@keyframes hang-medal{0%,46%,98%,100%{transform:none}62%,75%{transform:rotate(-2deg) translateY(-.4%)}}
+@keyframes draw-pencil{0%,15%,91%,100%{transform:none}35%,67%{transform:rotate(2.2deg)}51%,78%{transform:rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){mie-mie .pose-joint{animation:none}}
+mie-mie[pose=wave]{--start:18% 31%;--joint:18% 31%,27% 30%,30% 35%,35% 40%,37% 43%,34% 48%,26% 52%,21% 51%,18% 47%;--hinge:34% 44%;--motion:sheep-salute 4.8s ease-in-out infinite}
+.wave-lines{fill:none;stroke:#a79c77;stroke-width:.47;animation:hello-ticks 4.8s ease infinite}
+@keyframes sheep-salute{0%,9%,43%,100%{transform:none}16%,31%{transform:rotate(-8deg)}24%,37%{transform:rotate(4deg)}}
+@keyframes hello-ticks{0%,8%,46%,100%{opacity:0}18%,34%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){mie-mie[pose=wave] *{animation:none!important}}

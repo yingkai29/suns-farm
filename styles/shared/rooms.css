@@ -1,0 +1,76 @@
+body[data-room] {min-height:100svh}
+body[data-room] main {min-height:100svh}
+body[data-room] .hero {min-height:100svh}
+body[data-room] .section.scene {min-height:100svh;padding-top:max(104px,13svh);padding-bottom:60px}
+body[data-room] .scene .section-heading {margin-bottom:40px}
+body[data-room] section h1 {font:400 clamp(2.8rem,6.2vw,6.4rem)/1.1 var(--hand)}
+body[data-room] .hero h1 {font-size:clamp(4rem,8vw,9rem)}
+.room-bar .brand img {width:34px}
+.room-host {position:absolute;z-index:1;width:clamp(100px,13vw,180px)}
+.host-about {right:6%;top:18%}
+.host-notes {right:9%;top:9%}
+.host-research {right:11%;top:9%}
+.host-contact {left:34%;bottom:15%}
+body[data-room=farm]{background:#e8dbc3}
+.room{min-height:100svh;max-width:none;display:grid;align-content:center}
+.room-title{top:max(80px,10svh);left:10%;width:auto;text-align:left}
+.room-title h2 {font-size:clamp(2.5rem,4.4vw,4.7rem)}
+.room-scene{width:min(100%,151svh);margin:auto}
+.room-scroll{position:relative}
+.garden{left:52%;top:43%;--angle:-3deg}.field{left:77%;top:45%;--angle:4deg}
+.hub-guide{position:absolute;left:19%;bottom:4%;width:15%;line-height:0}
+.hub-guide mie-mie{width:100%;transition:rotate .3s}
+.hub-guide:hover mie-mie{rotate:-5deg}
+.journey,.cinema{position:relative;isolation:isolate;min-height:100svh;padding:clamp(98px,13svh,150px) 6vw 3.5rem}
+.journey .scene-backdrop::after,.cinema .scene-backdrop::after{background:linear-gradient(90deg,#f7efde99,transparent 65%)}
+.journey-heading p,.cinema-heading p{font:1.35rem/1.55 var(--hand);margin-top:8px}
+.journey-heading,.cinema-heading{position:relative;z-index:1}
+.path-window{margin:0 -3vw;overflow-x:auto;}
+.journey-map{position:relative;min-width:640px;height:clamp(270px,34svh,400px)}
+.journey-line{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#8e7953;stroke-width:4;stroke-dasharray:3 8;stroke-linecap:round;opacity:.85}
+.path-sign{position:absolute;transform:translate(-50%,2%);width:clamp(98px,12vw,166px);aspect-ratio:170/92;line-height:1.1;background:transparent url(../../assets/sign.svg) no-repeat center/100% 100%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:9% 0 0;padding-top:clamp(8px,1.15vw,17px);font-family:var(--hand);filter:drop-shadow(1px 3px 2px #564c3525)}
+.path-sign span{font-size:clamp(1.06rem,1.7vw,1.65rem)}
+.path-sign small{font:clamp(.66rem,1vw,.85rem)/1.25 var(--body);color:#49412f}
+.path-sign[aria-pressed=true]{filter:drop-shadow(0 1px 1px #514a2b);color:#343a22}
+.path-sign[aria-pressed=true]::after{content:'✦';position:absolute;right:2%;top:12%;color:#657142}
+.walker{position:absolute;transform:translate(-50%,-100%);width:clamp(96px,11.5vw,155px);z-index:2;line-height:0;pointer-events:none}
+.walker mie-mie{width:100%}.walker[data-direction=left] .mie-pivot img{scale:-1 1}
+.journey-controls{display:flex;align-items:center;gap:23px}
+.next-stop,.program summary,.projection-control>span{background:#e4d1a8 url(../../assets/fiber.webp);background-blend-mode:soft-light;border:0;box-shadow:1px 3px 4px #5d50332b;padding:8px 18px;cursor:pointer;font:1.4rem var(--hand);color:var(--ink)}
+.journey-controls>a{font:1.12rem var(--hand);text-underline-offset:4px}
+.journey-file{max-width:970px;margin:18px 0 0;background:#fbf4e5f3;padding:16px clamp(15px,3vw,39px) 18px;box-shadow:2px 4px 12px #614d342d;border-left:3px solid #bdaf80}
+.journey-file summary{cursor:pointer;font:1.6rem/1.4 var(--hand)}
+.journey-file time{font-size:.82rem;color:var(--sub)}
+.journey-file dl{display:grid;grid-template-columns:5em 1fr;gap:8px 16px;margin:12px 0 0;font-size:.95rem;line-height:1.7}
+.journey-file dt{color:#596244;font:1.2rem/1.5 var(--hand)}.journey-file dd{margin:0}
+.journey-file[open] dl{animation:file-open .45s var(--ease)}
+@keyframes file-open{from{clip-path:inset(0 0 98% 0);transform:translateY(-5px)}to{clip-path:inset(0);transform:none}}
+.cinema-stage{display:flex;position:relative;align-items:end;justify-content:center;gap:3vw;margin:4vh auto 12px;max-width:1040px}
+.screen-action{background:#f6efd9;padding:12px 12px 10px;border:0;position:relative;box-shadow:3px 7px 13px #533f2850;transform:rotate(-1deg);width:min(54vw,650px);color:var(--ink)}
+.screen-action img{width:100%;aspect-ratio:1.85;object-fit:contain;background:#34332c}
+.screen-rod{position:absolute;top:-7px;left:-2%;width:104%;height:11px;border-radius:8px;background:#8e7957}
+#work-caption{display:block;font:1.45rem/1.3 var(--hand);padding:7px 0 0}
+.projection-control{position:relative;width:clamp(135px,22vw,275px);border:0;background:none}
+.projection-control mie-mie{width:100%}
+.projection-control>span{display:inline-block;transform:rotate(-3deg);font-size:1.2rem}
+.light-cone{position:absolute;right:81%;top:0;width:65%;height:65%;background:#fff2bb75;clip-path:polygon(0 0,100% 64%,100% 72%,0 97%);pointer-events:none;animation:project-light 2.4s ease-in-out infinite}
+@keyframes project-light{50%{opacity:.5}}
+.projection-control.rolling{opacity:1}
+.projection-control.rolling .machine-wheel{animation-duration:.4s}
+.projection-control.rolling .light-cone{background:#fff2acf0;animation-duration:.12s}
+.program{position:relative;max-width:725px;margin:22px auto 0}.program summary{width:max-content;transform:rotate(-2deg)}
+.program[open] .work-index{margin-top:10px;background:#fbf4e6f5;padding:12px 20px;box-shadow:1px 4px 10px #62513b30}
+@media(max-width:640px){
+ body[data-room] .hero h1{font-size:clamp(3.1rem,13.7vw,5.05rem)}
+ .room-title{position:relative;inset:auto;margin:0 6% 10px}.room{padding-top:68px}
+ .room-scene{width:710px}.room-scroll{overflow:auto}
+ .room-title::after{content:'左右滑动桌面，点物件进屋';font:1rem var(--hand)}
+ .host-about{top:auto;bottom:225px;right:4%}.host-notes,.host-research{width:77px;right:4%;top:48px}.host-contact{left:auto;right:8%;top:91px}
+ .journey,.cinema{padding:90px 6vw 40px}.path-window{margin:0 -6vw}
+ .journey-map{height:257px}.journey-file dl{grid-template-columns:1fr;gap:3px}.journey-file dd{margin-bottom:9px}
+ .cinema-stage{display:grid;justify-items:center;margin:35px auto 0;gap:8px}.screen-action{width:100%}
+ .projection-control{width:147px;justify-self:end;margin-top:3px}.program{margin:-44px 0 12px;max-width:100%}.program .work-index{position:relative;z-index:3}
+ .section.scene .section-heading{max-width:80%}
+}
+@media(prefers-reduced-motion:reduce){.journey-file[open] dl,.light-cone{animation:none}}
+

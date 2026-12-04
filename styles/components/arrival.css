@@ -1,0 +1,49 @@
+body:has(#arrival[open]){overflow:hidden}
+#arrival{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;padding:0;box-shadow:none;overflow:auto;background:#f7f0e2;color:#484335}
+#arrival::backdrop{background:#f7f0e2}#arrival[open]{animation:hello-paper-in .36s ease-out}
+.arrival-paper{position:relative;isolation:isolate;min-height:100%;display:grid;align-items:center;background-color:#f7f0e2}
+.arrival-paper:before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(../../assets/fiber.webp) center/230px;opacity:.042;mix-blend-mode:multiply}
+.arrival-head{position:absolute;top:clamp(16px,4vh,46px);left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.arrival-head>span{font:clamp(26px,2.5vw,39px) var(--script);color:#514d3b}
+.skip-hello,.hand-prompt,.enter-meadow{border:0;background:none;color:#5b5d43;font:21px var(--hand);cursor:pointer}
+.skip-hello{font-size:17px;text-decoration:underline;text-decoration-color:#bbb08c;text-underline-offset:5px;padding:7px}
+.hello-layout{width:min(980px,89%);margin:0 auto;display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(18px,3vw,55px);align-items:center;padding:105px 0 72px}
+.hello-stage{--camera-size:clamp(125px,12.7vw,190px);height:clamp(325px,52vh,535px);position:relative;isolation:isolate}
+.hello-ground{position:absolute;inset:auto 12% 0;height:7%;background:#b2a07644;filter:blur(10px);border-radius:50%;transform:rotate(-3deg)}
+.hello-sheep{position:absolute;bottom:7%;left:0;width:91%;height:89%;transition:opacity .33s .12s ease,transform .55s var(--ease)}
+.hello-camera{position:absolute;z-index:3;bottom:0;left:50%;width:var(--camera-size);border:0;background:none;padding:0;transform:translateX(-50%) rotate(-3deg);transform-origin:50% 90%;filter:drop-shadow(2px 4px 2px #65573f2b);color:#7b7955}
+.hello-camera>img{display:block;width:100%}.shutter-rays{width:26%;position:absolute;right:79%;top:5%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:2.2;opacity:.8}
+.hello-camera:hover:not(:disabled){transform:translateX(-50%) rotate(1deg)}
+.hello-camera:focus-visible,.hand-prompt:focus-visible,.enter-meadow:focus-visible,.skip-hello:focus-visible{outline:2px dashed #8b9271;outline-offset:5px}
+.hello-camera:disabled{cursor:default}
+.print-rail{position:absolute;z-index:2;bottom:calc(var(--camera-size)*.5);left:4%;width:92%;height:76%;overflow:hidden;pointer-events:none}
+.meet-print{position:absolute;bottom:3%;left:50%;width:min(58%,235px);height:92%;max-height:300px;background:url(../../assets/props/instant-print.svg) center/100% 100%;filter:drop-shadow(2px 3px 3px #7865423a);transform-origin:50% 100%;opacity:0;transform:translate(-50%,110%) scale(.44)}
+.meet-print img{display:block;position:absolute;top:5%;left:5.5%;width:89%;height:75%;object-fit:contain;background:#f7ecd9;mix-blend-mode:multiply}
+.meet-print span{position:absolute;left:12%;right:12%;bottom:5%;text-align:center;font:25px var(--hand);transform:rotate(-3deg)}
+.hello-copy{padding-bottom:2%;min-width:0}
+.hello-copy h2{margin:0 0 15px;font:400 clamp(40px,4.8vw,73px)/1.25 var(--hand);letter-spacing:.02em}
+.hello-copy p{margin:0;color:#56513f;font:400 clamp(23px,2.1vw,34px)/1.75 var(--hand)}
+.pencil-mark{position:relative;display:inline-block;color:#4d5737}
+.pencil-mark svg{position:absolute;inset:auto -3% -.02em;width:106%;height:.36em;overflow:visible;fill:none;stroke:#abac78;stroke-width:3.1;stroke-linecap:round}
+.pencil-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:mark-word .65s .45s ease-out forwards}
+.meeting-after .pencil-mark:nth-of-type(2) path{animation-delay:.85s}
+.hand-prompt{margin:22px 0 0;display:inline-flex;align-items:center;gap:7px;padding:7px 8px 9px 0}
+.hand-prompt svg{width:52px;height:28px;fill:none;stroke:#8c8969;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.enter-meadow{margin-top:23px;padding:10px 22px 13px;background:url(../../assets/props/route-tab.svg) center/100% 100%}
+#arrival[data-step=print] .hello-sheep{opacity:0;transform:translateX(-8%) rotate(-4deg)}
+#arrival[data-step=print] .meet-print{animation:develop-print 1.05s cubic-bezier(.26,.68,.24,1) both}
+#arrival[data-step=print] .hello-camera{animation:shutter-click .34s ease-out}
+#arrival[data-step=print] .shutter-rays{opacity:0}
+#arrival[data-step=print] .meeting-after:not([hidden]){animation:hello-ink .38s ease}
+@keyframes develop-print{0%{transform:translate(-50%,109%) scale(.44);opacity:1}38%{transform:translate(-50%,39%) scale(.67);opacity:1}80%{transform:translate(-50%,-1%) scale(1) rotate(-6deg);opacity:1}100%{transform:translate(-50%,0) scale(1) rotate(-4deg);opacity:1}}
+@keyframes shutter-click{38%{transform:translate(-50%,3px) rotate(-4deg) scale(.97)}}
+@keyframes mark-word{to{stroke-dashoffset:0}}
+@keyframes hello-ink{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes hello-paper-in{from{opacity:.35}to{opacity:1}}
+@media(max-width:670px){.hello-layout{grid-template-columns:1fr;gap:20px;padding:85px 0 35px;align-content:center}.hello-stage{width:min(100%,330px);height:clamp(208px,37svh,330px);margin:auto;--camera-size:117px}.hello-sheep{width:85%;left:7%}.hello-copy{text-align:center;min-height:180px}.hello-copy h2{margin-bottom:3px;font-size:42px}.hello-copy p{font-size:23px}.hand-prompt,.enter-meadow{margin-top:12px}.hand-prompt svg{width:33px;transform:rotate(90deg)}.meet-print{width:55%}.hello-copy{padding:0}.arrival-head{left:5%;right:5%}.arrival-head>span{font-size:28px}}
+@media(max-height:515px) and (min-width:671px){.hello-layout{padding:65px 0 20px}.hello-stage{height:260px;--camera-size:105px}.hello-copy h2{font-size:39px}.hello-copy p{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#arrival[open],#arrival[data-step=print] .hello-camera,#arrival[data-step=print] .meeting-after:not([hidden]){animation:none}.hello-sheep{transition:none}.pencil-mark path{animation:none;stroke-dashoffset:0}#arrival[data-step=print] .meet-print{animation:none;transform:translate(-50%,0) rotate(-4deg);opacity:1}}
+
+.hello-copy h2:focus{outline:none}
+.meet-print img{mix-blend-mode:normal;background:#f7ecdb}
+#arrival .hello-camera:disabled{opacity:1}

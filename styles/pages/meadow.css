@@ -1,0 +1,29 @@
+body[data-room=top], body[data-room=top] main, body[data-room=top] .hero {
+  height:100dvh; min-height:0;
+}
+body[data-room=top] .hero {align-items:center}
+.hero .hero-copy {padding:0; margin-top:5dvh}
+body[data-room=top] .hero h1 {font-size:clamp(37px,min(8vw,12dvh),144px)}
+.hero .intro {margin:clamp(16px,5dvh,55px) 0 clamp(12px,2.6dvh,27px) 5px;font-size:clamp(17px,min(2.25vw,3.8dvh),30px)}
+.hero .edition {margin-bottom:clamp(8px,2.5dvh,24px)}
+.hero .scroll-cue {display:none}
+@media (orientation:portrait){
+  body[data-room=top] .hero {align-items:start}
+  .hero .hero-copy {margin-top:clamp(80px,16dvh,190px)}
+  body[data-room=top] .hero h1 {font-size:clamp(38px,min(13vw,8dvh),88px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .hero .hero-copy {margin-top:10dvh}
+  .hero .edition {margin-bottom:5px}
+  .hero .intro {margin:10px 0 7px;font-size:16px;line-height:1.3}
+  .hero .paper-button {padding:5px 17px;font-size:19px}
+}
+.hero .wind {
+  top: auto;
+  bottom: calc(100% - clamp(54px, var(--wind-floor, 27dvh), 60dvh));
+  right: 12%;
+  width: min(25%, 64dvh);
+}
+@media (max-width: 640px) {
+  .hero .wind {right: 7%; width: 39%}
+}

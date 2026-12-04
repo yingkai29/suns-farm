@@ -1,0 +1,67 @@
+.resume {
+  width: min(730px,89%);
+  margin: 0 auto;
+  padding: 36px 0 70px;
+}
+
+.resume header {
+  border-bottom: 1px solid var(--line);
+  margin: 33px 0 23px;
+  padding: 0 0 17px;
+}
+
+.resume h1 {
+  font: 400 3.6rem/1.1 var(--hand);
+}
+
+.resume h2 {
+  font-size: 1.28rem;
+  margin-top: 24px;
+  color: var(--olive);
+}
+
+.resume dl {
+  margin: 8px 0 0;
+}
+
+.resume dt {
+  font-weight: 680;
+}
+
+.resume dd {
+  margin: 0 0 12px;
+  color: var(--sub);
+}
+
+.resume dt small {
+  font-weight: 400;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .resume {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body::after,.resume nav {
+    display: none;
+  }
+  .resume section {
+    break-inside: avoid;
+  }
+  .resume h1 {
+    font-size: 31pt;
+  }
+  .resume h2 {
+    margin-top: 11px;
+  }
+  .resume header {
+    margin-top: 0;
+  }
+}

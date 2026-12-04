@@ -1,0 +1,302 @@
+.cinema {
+  --room-height: max(100svh, 560px);
+  --painting-height: max(var(--room-height), 56.28vw);
+  /* The tabletop crosses the painted backdrop at 77.6% of its height. */
+  --table-line: calc(.52 * var(--room-height) + .256 * var(--painting-height));
+  --tab-width: clamp(27px, 2.1vw, 42px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  column-gap: 3.6%;
+  align-items: end;
+  height: var(--room-height);
+  min-height: 0;
+  padding: clamp(76px, 11svh, 140px) 1.6vw 8.6svh 2.7vw;
+  overflow: clip;
+}
+body[data-room=works]::after {opacity: .065}
+.cinema .scene-backdrop img {object-position: 55% 52%}
+.cinema .scene-backdrop::after {background: linear-gradient(90deg, #f6edda26, transparent 52%)}
+.cinema-setup {min-width: 0}
+body[data-room=works] .cinema-heading h1 {
+  font: 400 clamp(45px, min(5.25vw, 10.3svh), 105px)/1.08 var(--hand);
+}
+.cinema-heading p {
+  margin: .25em 0 0;
+  font: 400 clamp(18px, 1.55vw, 29px)/1.35 var(--hand);
+}
+.cinema-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22%;
+  align-items: end;
+  justify-items: stretch;
+  gap: 1.4%;
+  margin: clamp(20px, 3.8svh, 46px) 0 0;
+  max-width: none;
+}
+.cinema-stage .screen-action {
+  width: 100%;
+  align-self: end;
+  padding: clamp(5px, .48vw, 10px) clamp(6px, .52vw, 11px) 0;
+  background: #f1e8ce;
+  box-shadow: 1px 4px 5px #72572e26, 2px 12px 20px -10px #724d2860;
+  transform: rotate(-.65deg);
+}
+.screen-action img {display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: #28251f}
+#work-caption {
+  display: block;
+  padding: .24em .6em .2em;
+  font: 400 clamp(17px, 1.45vw, 28px)/1.1 var(--hand);
+  text-align: center;
+}
+.cinema .screen-rod {height: clamp(8px, .69vw, 14px); top: -.36vw}
+.cinema-stage .projection-control {
+  isolation: isolate;
+  padding: 0;
+  width: 100%;
+  margin: 0;
+  justify-self: end;
+  transform: translateY(2%);
+}
+.cinema-stage .projection-control > span {
+  display: inline-block;
+  padding: .3em .8em;
+  white-space: nowrap;
+  font: 400 clamp(16px, 1.38vw, 25px)/1.25 var(--hand);
+}
+.projection-control .light-cone {
+  z-index: -1; pointer-events: none; right: 87%; top: 2%; width: 86%; height: 62%;
+  background: linear-gradient(250deg, #fff1af99, #fff1b330 62%, transparent 96%);
+  clip-path: polygon(100% 55%, 0 0, 0 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 32% 76%, transparent);
+  opacity: .55; animation: none;
+}
+.projection-control.rolling .light-cone {opacity: .9; animation: lamp-warmup .35s ease-out both}
+.projection-control.rolling .mie-pivot {animation: wind-machine .26s ease-in-out infinite alternate}
+@keyframes lamp-warmup {from {opacity: .1} to {opacity: .9}}
+@keyframes wind-machine {from {transform: rotate(-2deg)} to {transform: rotate(1deg) translateY(-1%)}}
+
+.book-alcove {
+  position: absolute;
+  z-index: 1;
+  left: 69.25%; right: 1.15%; top: var(--table-line);
+  /* The ribbon hangs below the page block onto the table's front edge. */
+  transform: translateY(-92.5%);
+  padding-right: var(--tab-width);
+  isolation: isolate;
+}
+.book-alcove::before {
+  content: ''; position: absolute; z-index: -1;
+  left: 1.5%; right: calc(var(--tab-width) + 1%); bottom: 7%; height: 3.2%;
+  border-radius: 50%; background: #66492970; filter: blur(3px);
+}
+.book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  aspect-ratio: 1.657;
+  background: url(../../assets/props/program-book.webp) center / 100% 100% no-repeat;
+  container-type: inline-size;
+  isolation: isolate;
+  color: #443f30;
+}
+.book-frontispiece {
+  position: relative;
+  padding: 10% 9% 0;
+  text-align: center;
+}
+.book-frontispiece h2 {
+  position: relative;
+  display: inline-block;
+  color: #505b42;
+  font: 400 clamp(21px, 6.4cqi, 46px)/1.4 var(--hand);
+  margin-top: 7%;
+  white-space: nowrap;
+}
+.book-frontispiece h2::after {
+  content: ''; display: block; width: 53%; height: 2px; margin: .15em auto;
+  background: #a6a27e; border-radius: 70% 18% 83% 26%; transform: rotate(-3deg);
+}
+.book-pencil-note {
+  margin: .7em auto 0; max-width: 12em; text-wrap: balance;
+  color: #6e6553; font: 400 clamp(11px, 2.65cqi, 16px)/1.5 var(--body);
+}
+.book-leaf {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  padding: 9% 8% 15% 8%;
+  transform-origin: 0 50%;
+}
+.book-leaf h3 {
+  color: #595d45; font: 400 clamp(22px, 5.6cqi, 35px)/1.2 var(--hand);
+  margin: 0 0 .28em;
+}
+.film-tickets {
+  list-style: none; margin: 0; padding: 0 3px 0 0;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.film-ticket {
+  display: block; position: relative; width: 100%; padding: .39em 0 .39em .85em;
+  border: 0; background: none; color: #423b2d; text-align: left;
+  font: 400 clamp(13px, 3.4cqi, 21px)/1.32 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+  text-wrap: pretty;
+}
+.film-ticket::before {
+  content: ''; position: absolute; left: 0; top: .91em; width: .28em; height: .28em;
+  border-radius: 60% 38% 58% 42%; background: #bbac85;
+}
+.film-ticket strong {display: block; font-weight: 400}
+.film-ticket:is(:hover, :focus-visible, [aria-current=true])::before {
+  width: .42em; height: .54em; top: .8em;
+  border-radius: 15%; background: #65734b; clip-path: polygon(8% 0,100% 50%,8% 100%);
+}
+.film-ticket:is(:hover, :focus-visible, [aria-current=true]) strong {
+  color: #495637;
+}
+.book-register {
+  position: absolute; left: 99.1%; top: 6.5%; bottom: 14%;
+  display: grid; grid-template-rows: 4fr 4fr 2.6fr; gap: 3px; width: var(--tab-width);
+}
+.book-register button {
+  --fabric: #c3c7a6;
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0;
+  padding: 0 0 0 2px; border: 0; color: #423c2d; background: transparent;
+  isolation: isolate; font: 400 clamp(12px, 2.95cqi, 18px)/1 var(--hand);
+  transition: transform .23s var(--spring); transform-origin: left center;
+}
+.book-register button span {writing-mode: vertical-rl; white-space: nowrap; text-orientation: upright}
+.book-register button:nth-child(2) {--fabric: #e6c68d}
+.book-register button:nth-child(3) {--fabric: #d4ab94}
+.book-register button::before {
+  content: ''; z-index: -1; position: absolute; inset: 0;
+  background: linear-gradient(90deg,#594a322c,transparent 29%), var(--fabric);
+  border-radius: 0 33% 29% 0 / 0 12% 11% 0;
+  box-shadow: inset -1px -1px #705b343b, 1px 1px 2px #64462328;
+  transform: rotate(-1.5deg);
+}
+.book-register button:nth-child(2)::before {transform: rotate(1.7deg)}
+.book-register button[aria-pressed=true], .book-register button:hover {transform: translateX(2px)}
+.book-register button[aria-pressed=true]::after {
+  content: ''; position: absolute; left: 17%; top: 22%; bottom: 22%; width: 2px;
+  border-radius: 60%; background: #746e4b;
+}
+.book-register button:focus-visible, .film-ticket:focus-visible {outline: 2px solid #625d40; outline-offset: -2px}
+
+/* Limit the whole projection setup on a short or ultrawide wall. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .cinema-stage {max-width: min(100%, 148svh)}
+}
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .cinema {
+    --tab-width: clamp(32px, 5vw, 38px);
+    height: auto; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: clamp(20px, 4svh, 48px); padding: clamp(84px, 10svh, 125px) 5vw 4svh;
+  }
+  .cinema .scene-backdrop img {object-position: 71% center}
+  .cinema-setup {width: min(100%, 720px)}
+  body[data-room=works] .cinema-heading h1 {font-size: clamp(39px, 7.8vw, 70px)}
+  .cinema-stage {margin-top: 22px; grid-template-columns: minmax(0, 1fr) 22%}
+  .book-alcove {position: relative; inset: auto; width: min(100%, 490px); transform: none}
+}
+@media (max-width: 520px) {
+  .cinema {padding-inline: 4vw}
+  .cinema-stage {display: block; position: relative; padding-bottom: 54px}
+  .cinema-stage .screen-action {width: 93%}
+  .cinema-stage .projection-control {position: absolute; right: 0; bottom: 0; width: 23%}
+  .cinema-stage .projection-control>span {font-size: 15px}
+  .projection-control .light-cone {display: none}
+  #work-caption {padding-right: 22%}
+}
+/* At a narrow table, show the programme page at reading size. The original
+   gutter, cloth edge and ribbon remain visible on its left-hand side. */
+@media (min-width: 900px) and (max-width: 1199px) and (min-aspect-ratio: 5/4), (max-width: 359px) {
+  .book-spread {
+    aspect-ratio: 1.02;
+    grid-template-columns: 1fr;
+    background-size: 164% 100%;
+    background-position: right center;
+  }
+  .book-frontispiece {
+    position: absolute; inset: 0 auto 0 0; width: 18%; overflow: hidden;
+    padding: 0;
+  }
+  .book-frontispiece h2 {
+    writing-mode: vertical-rl; margin: 0;
+    position: absolute; top: 13%; right: 16%;
+    font-size: clamp(16px, 5.5cqi, 20px);
+  }
+  .book-frontispiece h2::after, .book-pencil-note {display: none}
+  .book-leaf {margin-left: 18%; padding: 8% 8% 15% 7%}
+  .book-register button {font-size: 13px}
+}
+@media (min-width: 360px) and (max-width: 490px) {
+  .book-leaf {padding: 8% 6% 15%}
+  .film-ticket {font-size: 13px; padding-block: .24em}
+}
+@media (prefers-reduced-motion: reduce) {
+  .projection-control.rolling .mie-pivot, .projection-control.rolling .light-cone {animation: none}
+  .book-register button {transition: none}
+}
+
+/* The desk follows the lower painted panel; the window has its own wall space. */
+body[data-room=works]::after {display:none}
+.cinema .scene-backdrop {background:#f4efe4}
+.cinema .scene-backdrop img {display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.cinema .scene-backdrop::after {display:none}
+.cinema-stage .screen-action {transform:rotate(-.3deg);background:#e9e7da;box-shadow:0 6px 11px -6px #56584565}
+.screen-rod::before,.screen-rod::after {content:'';position:absolute;bottom:60%;height:clamp(11px,2vh,24px);width:5px;border:1px solid #807f68;border-radius:4px;background:#aba88e}
+.screen-rod::before {left:6%}.screen-rod::after {right:6%}
+.cinema .projection-control .light-cone {background:radial-gradient(ellipse at 90% 50%,#ffffd999,transparent 71%);filter:blur(5px);opacity:.45}
+.projection-control::before {content:'';position:absolute;bottom:16%;right:3%;left:4%;height:6%;background:#615d4638;border-radius:50%;filter:blur(4px);z-index:-1}
+.book-spread {transform:perspective(980px) rotateX(9deg) rotate(-1deg);transform-origin:50% 92%;filter:drop-shadow(0 2px 1px #544c3836)}
+.book-leaf h3 {margin-bottom:.26em;padding-bottom:.13em;border-bottom:1px solid #90987870}
+.book-folio {position:absolute;right:9%;bottom:12%;font:500 clamp(10px,2.35cqi,15px)/1 var(--body);color:#686b55;font-variant-numeric:tabular-nums}
+.book-register button {font-family:var(--body);font-size:clamp(11px,2.6cqi,16px)}
+.book-register button:nth-child(1){--fabric:#c8cebc}.book-register button:nth-child(2){--fabric:#ded6be}.book-register button:nth-child(3){--fabric:#d7c1aa}
+.film-ticket {font-family:var(--body);font-size:clamp(13px,3.25cqi,20px)}
+.film-ticket[aria-current=true] strong {font-weight:600}
+@media(min-width:900px) and (min-aspect-ratio:5/4){
+ .cinema {--table-line:calc(.5 * var(--room-height) + .282 * var(--painting-height));padding-left:5vw;padding-bottom:12svh;grid-template-columns:61% 1fr}
+ .cinema-stage {grid-template-columns:minmax(0,1fr) 26%;gap:3%;max-width:min(100%,137svh);margin-top:clamp(25px,5vh,58px)}
+ body[data-room=works] .cinema-heading h1 {font-size:clamp(43px,min(4.8vw,9vh),92px)}
+ .book-alcove {left:auto;right:4.3%;width:min(30vw,58svh);top:var(--table-line)}
+}
+@media(max-width:899px),(max-aspect-ratio:5/4){
+ .cinema .scene-backdrop img {object-position:80% center}
+ .cinema .book-alcove {margin-bottom:1rem}
+ .cinema .book-alcove::after {content:'';position:absolute;z-index:-1;left:-4%;right:-4%;bottom:6%;height:9px;background:#bdab92;border-bottom:3px solid #a8957e;border-radius:38% 12% 20% 10%}
+ .cinema .scene-backdrop {background:linear-gradient(#f4efe4 68%,#e2e4d7)}
+ .cinema .scene-backdrop img {mask-image:linear-gradient(black 20%,transparent 64%)}
+}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.cinema-stage .projection-control {transform:translateY(clamp(12px,4.5svh,50px))}}
+@media(min-aspect-ratio:23/10) and (min-width:900px){.cinema .scene-backdrop img {object-fit:fill}.cinema {--table-line:78.2%}}
+
+/* The storyboard hangs from its painted pin; the film cans sit under the bench. */
+.storyboard-print {
+  position:absolute; right:2%; top:0; width:clamp(82px,9vw,174px);
+  height:auto; transform-origin:50% 2%; pointer-events:none;
+  filter:drop-shadow(1px 3px 2px #66573e21);
+  animation:studio-print-sway 12s ease-in-out infinite;
+}
+@keyframes studio-print-sway {
+  0%,100% {transform:rotate(-.75deg)}
+  47% {transform:rotate(.8deg)}
+  78% {transform:rotate(-.25deg)}
+}
+.studio-film-cans {position:absolute; width:min(9vw,17svh); right:14%; bottom:4%; pointer-events:none}
+@media(min-width:900px) and (min-aspect-ratio:5/4) {
+  .cinema .cinema-setup {
+    position:absolute; left:2.8%; width:62.3%; top:max(13.4%,76px); bottom:8.4%;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .cinema .cinema-stage {width:100%;max-width:min(100%,147svh);grid-template-columns:minmax(0,1fr) 23%;gap:2%;margin:0}
+  body[data-room=works] .cinema-heading h1 {font-size:clamp(47px,min(5.1vw,9.6svh),106px)}
+  .cinema-stage .projection-control {transform:translateY(-2svh)}
+  .cinema .cinema-heading {padding-right:20%}
+}
+@media(max-width:899px),(max-aspect-ratio:5/4) {
+  .cinema-heading {padding-right:22%}
+  .storyboard-print {width:clamp(58px,12vw,105px); top:auto;bottom:0;right:2%}
+  .studio-film-cans {position:relative;width:clamp(62px,14vw,92px);inset:auto;align-self:flex-end;margin:-1.7rem 7% 0 0}
+}
+@media(prefers-reduced-motion:reduce){.storyboard-print{animation:none}}
+@media(min-width:900px) and (min-aspect-ratio:23/10){.cinema .cinema-stage{max-width:132svh}}

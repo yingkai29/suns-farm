@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><defs><filter id="paper"><feTurbulence baseFrequency=".15" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs><g filter="url(#paper)"><path fill="#cbb48b" d="m5 31 30-24 7 11L11 41z"/><path d="m13 31 3 4m4-10 2 4m5-10 3 4m3-9 2 3" stroke="#7b6e54"/></g></svg>
